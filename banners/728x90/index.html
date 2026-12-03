@@ -161,13 +161,17 @@ html,body{width:728px;height:90px;overflow:hidden;background:#1e1611;font-family
     notify('state', {state:'fallback', trigger:'preview'});
   }
 
+  var params = new URLSearchParams(window.location.search);
+  var isPreview = params.get('preview') === '1';
+  var resolvedClickTag = params.get('clickTag') || clickTag;
+
   stage.addEventListener('mouseenter', function(){ startReveal('hover'); });
   stage.addEventListener('click', function(e){
     e.preventDefault();
-    if(window.parent && window.parent !== window){
-      notify('clickTag', {url: clickTag, state: currentState});
+    if(isPreview && window.parent && window.parent !== window){
+      notify('clickTag', {url: resolvedClickTag, state: currentState});
     } else {
-      window.open(clickTag, '_blank', 'noopener');
+      window.open(resolvedClickTag, '_blank', 'noopener');
     }
   });
   stage.addEventListener('keydown', function(e){
