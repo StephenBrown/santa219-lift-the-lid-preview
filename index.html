@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSC Criteo HTML5 Prototype Review · SANTA219 Lift the Lid</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f4efe7;color:#231b16}
+header{background:#1e1611;color:#fff7e8;padding:18px 28px;border-bottom:2px solid #8a6d3b;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header h1{font:400 22px Georgia,serif;margin:0;letter-spacing:-.01em}
+header .sub{font-size:12px;color:#e5d5bc;margin-top:2px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:#2d221b;color:#fff7e8;border:1px solid #8a6d3b;padding:7px 12px;border-radius:5px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{background:#3d2f26}
+button.primary{background:#f2ce8f;color:#1e140e;border-color:#f2ce8f}
+button.primary:hover{background:#e7bf7a}
+main{max-width:1160px;margin:24px auto;padding:0 24px 40px;display:grid;gap:20px}
+.card{background:#fffdf9;border:1px solid #ddd2c2;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,22,17,.05)}
+.card h2{font:400 17px Georgia,serif;margin:0 0 4px}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#6b5847;margin-bottom:14px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#efe6d8;color:#3d2b1f;font-weight:600;font-size:11px}
+.pill.ok{background:#e2f3e8;color:#175931}
+.slot-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.slot-box{background:#ebe5dc;padding:14px;border-radius:8px;border:1px dashed #c4b6a2;display:inline-flex;flex-direction:column;gap:8px}
+.slot-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6b5847;display:flex;justify-content:space-between;align-items:center;gap:12px}
+iframe{display:block;border:0;background:#1a130f}
+.grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+@media(max-width:900px){.grid-2{grid-template-columns:1fr}}
+.log{background:#181310;color:#efe5d6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:12px;border-radius:6px;min-height:130px;max-height:220px;overflow:auto;line-height:1.45}
+.log-entry{margin-bottom:6px;border-bottom:1px solid #2d241e;padding-bottom:5px}
+.log-entry .tag{color:#f2ce8f;font-weight:700}
+.log-entry .url{color:#9bd6a8;word-break:break-all}
+.specs{width:100%;border-collapse:collapse;font-size:12.5px}
+.specs th,.specs td{text-align:left;padding:7px 8px;border-bottom:1px solid #ece3d6}
+.specs th{color:#6b5847;font-weight:600;width:42%}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>SANTA219 · "Lift the Lid" HTML5 Prototype Review</h1>
+    <div class="sub">Path A: Self-contained CSS/JS keyframe reveal (under 150 KB, zero external video requests, standard clickTag)</div>
+  </div>
+  <div class="controls">
+    <button class="primary" id="btnReplay">Replay Both</button>
+    <button id="btnMode">Mode: Auto (2.6s) + Hover</button>
+    <button id="btnFallback">Preview Final Resting Frame</button>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Live Interactive Ad Previews</h2>
+    <div class="meta-row">
+      <a class="pill ok" href="dist/santa219-lift-the-lid-300x250.zip" download style="text-decoration:none">300x250 ZIP: 87 KB (&lt;150 KB) ↓</a>
+      <a class="pill ok" href="dist/santa219-lift-the-lid-728x90.zip" download style="text-decoration:none">728x90 ZIP: 48 KB (&lt;150 KB) ↓</a>
+      <span class="pill">Duration: ~4.0s active, settles cleanly</span>
+      <span class="pill">Hover triggers lid lift · Click logs clickTag below</span>
+    </div>
+
+    <div class="slot-wrap">
+      <div class="slot-box">
+        <div class="slot-label"><span>Leaderboard · 728x90</span><span id="st728">closed</span></div>
+        <iframe id="ad728" src="banners/728x90/index.html" width="728" height="90" title="728x90 Banner"></iframe>
+      </div>
+
+      <div class="slot-box">
+        <div class="slot-label"><span>Medium Rectangle · 300x250</span><span id="st300">closed</span></div>
+        <iframe id="ad300" src="banners/300x250/index.html" width="300" height="250" title="300x250 Banner"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Live Interaction &amp; clickTag Log</h2>
+      <div class="meta-row">Clicking either banner in preview intercepts <code>clickTag</code> and logs the destination URL here instead of navigating away.</div>
+      <div class="log" id="log"></div>
+    </div>
+
+    <div class="card">
+      <h2>IAB / Criteo HTML5 Checklist (For Fable Review)</h2>
+      <table class="specs">
+        <tr><th>Delivery Format</th><td>Self-contained HTML5 ZIP (no external CDNs or video URLs)</td></tr>
+        <tr><th>Animation Cap</th><td>~4.0s reveal sequence, settles on offer lockup (max 30s)</td></tr>
+        <tr><th>Border &amp; SSL</th><td>1px contrasting border included; 100% relative HTTPS-safe paths</td></tr>
+        <tr><th>Click Macro</th><td>Standard <code>var clickTag</code> in <code>&lt;head&gt;</code>; auto-applies <code>SANTA219</code></td></tr>
+        <tr><th>UTM Tracking</th><td><code>utm_content=html5-lift-lid-300x250</code> / <code>-728x90</code></td></tr>
+        <tr><th>Audio</th><td>None (100% silent)</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var f300 = document.getElementById('ad300');
+  var f728 = document.getElementById('ad728');
+  var st300 = document.getElementById('st300');
+  var st728 = document.getElementById('st728');
+  var logEl = document.getElementById('log');
+  var btnMode = document.getElementById('btnMode');
+  var autoReveal = true;
+
+  function addLog(tag, text, url){
+    var ts = new Date().toLocaleTimeString();
+    var div = document.createElement('div');
+    div.className = 'log-entry';
+    div.innerHTML = '<span class="tag">[' + ts + '] ' + tag + '</span> ' + text + (url ? '<div class="url">' + url + '</div>' : '');
+    logEl.prepend(div);
+  }
+
+  function broadcast(msg){
+    [f300, f728].forEach(function(fr){
+      try { fr.contentWindow.postMessage(msg, '*'); } catch(e){}
+    });
+  }
+
+  document.getElementById('btnReplay').addEventListener('click', function(){
+    broadcast({cmd:'replay', autoReveal:autoReveal});
+    addLog('PREVIEW', 'Replayed both banners (autoReveal=' + autoReveal + ')');
+  });
+
+  btnMode.addEventListener('click', function(){
+    autoReveal = !autoReveal;
+    btnMode.textContent = autoReveal ? 'Mode: Auto (2.6s) + Hover' : 'Mode: Hover Only';
+    broadcast({cmd:'setAuto', autoReveal:autoReveal});
+    addLog('MODE', autoReveal ? 'Switched to Auto (2.6s) + Hover' : 'Switched to Hover Only (move mouse over ad to lift lid)');
+  });
+
+  document.getElementById('btnFallback').addEventListener('click', function(){
+    broadcast({cmd:'fallback'});
+    addLog('PREVIEW', 'Showing final resting / static fallback frame');
+  });
+
+  window.addEventListener('message', function(e){
+    if(!e.data || e.data.source !== 'csc-html5') return;
+    if(e.data.type === 'state'){
+      if(e.data.size === '300x250') st300.textContent = e.data.detail.state + ' (' + e.data.detail.trigger + ')';
+      if(e.data.size === '728x90') st728.textContent = e.data.detail.state + ' (' + e.data.detail.trigger + ')';
+      addLog(e.data.size, 'state -> ' + e.data.detail.state + ' via ' + e.data.detail.trigger);
+    } else if(e.data.type === 'clickTag'){
+      addLog('CLICKTAG ' + e.data.size, 'Fired in state "' + e.data.detail.state + '" ->', e.data.detail.url);
+    }
+  });
+
+  addLog('READY', 'Preview loaded. Hover either banner to trigger Lift the Lid, or wait 2.6s for auto-reveal.');
+})();
+</script>
+</body>
+</html>

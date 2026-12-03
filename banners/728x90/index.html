@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ad.size" content="width=728,height=90">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago Steak Company - SANTA219 Lift the Lid 728x90</title>
+<script>
+var clickTag = "https://www.mychicagosteak.com/discount/SANTA219?redirect=/pages/santa219&utm_source=Criteo&utm_medium=BannerAds&utm_campaign=LF&utm_content=html5-lift-lid-728x90";
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:728px;height:90px;overflow:hidden;background:#1e1611;font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:728px;height:90px;overflow:hidden;border:1px solid #4a392b;background:#1e1611;cursor:pointer;user-select:none;display:flex;align-items:center}
+
+/* Right visual film stage */
+.visual{position:absolute;top:0;right:0;bottom:0;width:320px;overflow:hidden}
+.frame{position:absolute;inset:0;opacity:0;transform:scale(1.07);transition:opacity .7s ease,transform 2.2s ease-out;background-size:cover;background-position:center}
+.frame.active{opacity:1;transform:scale(1)}
+.f1{background-image:url('img/f1_cooler.jpg');opacity:1;transform:scale(1)}
+.f2{background-image:url('img/f2_box.jpg')}
+.f3{background-image:url('img/f3_ribeye.jpg')}
+.f4{background-image:url('img/f4_flame.jpg');background-position:center 40%}
+.visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#1e1611 0%,rgba(30,22,17,.35) 26%,transparent 52%);pointer-events:none;z-index:2}
+
+/* Cooler lid glow bar */
+.lid-glow{position:absolute;left:10%;right:0;top:16%;height:22px;background:radial-gradient(ellipse at center,rgba(255,224,140,.72) 0%,transparent 72%);pointer-events:none;z-index:3;animation:pulseGlow 1.9s ease-in-out infinite;transition:opacity .5s ease}
+.stage.opened .lid-glow{opacity:0;animation:none}
+@keyframes pulseGlow{0%,100%{opacity:.4}50%{opacity:1}}
+
+/* Left editorial copy rail */
+.left{position:relative;z-index:4;display:flex;align-items:center;gap:14px;padding:0 14px;width:445px;height:100%}
+.logo{width:84px;flex:0 0 auto}
+.logo img{width:100%;height:auto;display:block}
+.divider{width:1px;height:52px;background:rgba(242,206,143,.32);flex:0 0 auto}
+
+.copy-slot{position:relative;flex:1;height:66px;display:flex;align-items:center}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;transition:opacity .55s ease,transform .55s ease}
+.panel-hook{opacity:1;transform:translateY(0)}
+.stage.opened .panel-hook{opacity:0;transform:translateY(-10px);pointer-events:none}
+.panel-offer{opacity:0;transform:translateY(10px);pointer-events:none}
+.stage.final .panel-offer{opacity:1;transform:translateY(0);pointer-events:auto}
+.panel-mid{opacity:0;transform:translateY(8px);pointer-events:none}
+.stage.revealing .panel-mid{opacity:1;transform:translateY(0)}
+
+.eyebrow{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f2ce8f;margin-bottom:2px}
+.hl{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1.08;color:#fff7e8}
+.hl em{color:#f2ce8f;font-style:italic}
+.sub{font-size:10.5px;color:#e5d5bc;margin-top:3px;display:flex;align-items:center;gap:6px}
+.code{background:#9e0b0f;color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:2px 6px;border-radius:2px}
+
+.hint-badge{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:9.5px;font-weight:700;color:#f2ce8f;letter-spacing:.05em;text-transform:uppercase}
+.dot{width:5px;height:5px;border-radius:50%;background:#f2ce8f;animation:blink 1.3s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* CTA pill anchored neatly between copy and right flame visual */
+.cta-wrap{position:absolute;right:14px;bottom:14px;z-index:5;opacity:0;transform:translateY(6px);transition:opacity .55s ease,transform .55s ease}
+.stage.final .cta-wrap{opacity:1;transform:translateY(0)}
+.cta{display:inline-block;background:linear-gradient(180deg,#f2ce8f 0%,#d7ab62 100%);color:#1e140e;font-size:11px;font-weight:700;padding:8px 13px;border-radius:3px;text-transform:uppercase;letter-spacing:.05em;box-shadow:0 3px 10px rgba(0,0,0,.55);transition:transform .18s ease,filter .18s ease}
+.stage:hover .cta{filter:brightness(1.07);transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="button" tabindex="0" aria-label="Chicago Steak Company Holiday Offer: Free Shipping plus 6 Free Petite Ribeyes with code SANTA219 on orders $219 or more">
+  <div class="visual">
+    <div class="frame f1 active" id="f1"></div>
+    <div class="frame f2" id="f2"></div>
+    <div class="frame f3" id="f3"></div>
+    <div class="frame f4" id="f4"></div>
+    <div class="lid-glow"></div>
+  </div>
+
+  <div class="left">
+    <div class="logo"><img src="img/logo.png" alt="Chicago Steak Company"></div>
+    <div class="divider"></div>
+    <div class="copy-slot">
+      <div class="panel panel-hook">
+        <div class="eyebrow">Holiday Steak Gifts</div>
+        <div class="hl">Wait Till They Lift <em>the Lid</em></div>
+        <div class="hint-badge"><span class="dot"></span><span>Hover to open the gift box</span></div>
+      </div>
+      <div class="panel panel-mid">
+        <div class="eyebrow">Inside Every Cooler</div>
+        <div class="hl" id="midText">Hand-Cut, Aged Gift Boxes</div>
+      </div>
+      <div class="panel panel-offer">
+        <div class="eyebrow">Holiday Gift Offer</div>
+        <div class="hl" style="font-size:16.5px">Free Shipping + <em>6 Free Petite Ribeyes</em></div>
+        <div class="sub"><span class="code">CODE: SANTA219</span><span>Eligible orders $219+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-wrap"><span class="cta">Claim Gift</span></div>
+</div>
+
+<script>
+(function(){
+  var stage = document.getElementById('stage');
+  var frames = [document.getElementById('f1'), document.getElementById('f2'), document.getElementById('f3'), document.getElementById('f4')];
+  var midText = document.getElementById('midText');
+  var timers = [];
+  var started = false;
+  var currentState = 'closed';
+  var autoReveal = true;
+
+  function clearTimers(){ while(timers.length) clearTimeout(timers.pop()); }
+  function showFrame(idx){
+    for(var i=0;i<frames.length;i++){ frames[i].classList.toggle('active', i===idx); }
+  }
+  function notify(type, detail){
+    if(window.parent && window.parent !== window){
+      try { window.parent.postMessage({source:'csc-html5', size:'728x90', type:type, detail:detail}, '*'); } catch(e){}
+    }
+  }
+
+  function startReveal(trigger){
+    if(started) return;
+    started = true;
+    clearTimers();
+    currentState = 'revealing';
+    stage.classList.add('opened','revealing');
+    midText.textContent = 'Hand-Cut Gift Box Inside';
+    showFrame(1);
+    notify('state', {state:'revealing', trigger:trigger});
+
+    timers.push(setTimeout(function(){
+      showFrame(2);
+      midText.textContent = 'Aged, Richly Marbled Cuts';
+    }, 1650));
+
+    timers.push(setTimeout(function(){
+      showFrame(3);
+      stage.classList.remove('revealing');
+      stage.classList.add('final');
+      currentState = 'final';
+      notify('state', {state:'final', trigger:trigger});
+    }, 3300));
+  }
+
+  function reset(enableAuto){
+    clearTimers();
+    started = false;
+    currentState = 'closed';
+    if(typeof enableAuto === 'boolean') autoReveal = enableAuto;
+    stage.classList.remove('opened','revealing','final');
+    showFrame(0);
+    notify('state', {state:'closed', trigger:'reset'});
+    if(autoReveal){
+      timers.push(setTimeout(function(){ startReveal('auto-2.6s'); }, 2600));
+    }
+  }
+
+  function showFallback(){
+    clearTimers();
+    started = true;
+    currentState = 'fallback';
+    stage.classList.remove('revealing');
+    stage.classList.add('opened','final');
+    showFrame(3);
+    notify('state', {state:'fallback', trigger:'preview'});
+  }
+
+  stage.addEventListener('mouseenter', function(){ startReveal('hover'); });
+  stage.addEventListener('click', function(e){
+    e.preventDefault();
+    if(window.parent && window.parent !== window){
+      notify('clickTag', {url: clickTag, state: currentState});
+    } else {
+      window.open(clickTag, '_blank', 'noopener');
+    }
+  });
+  stage.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ stage.click(); }
+  });
+
+  window.addEventListener('message', function(e){
+    if(!e.data || !e.data.cmd) return;
+    if(e.data.cmd === 'replay') reset(e.data.autoReveal);
+    if(e.data.cmd === 'fallback') showFallback();
+    if(e.data.cmd === 'setAuto'){ autoReveal = !!e.data.autoReveal; reset(autoReveal); }
+  });
+
+  reset(true);
+})();
+</script>
+</body>
+</html>
