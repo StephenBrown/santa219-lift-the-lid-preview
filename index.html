@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CSC Criteo HTML5 Prototype Review · SANTA219 Lift the Lid</title>
+<title>CSC Criteo HTML5 &amp; Adaptive Video Review · SANTA219 Double Unboxing v2</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:#f4efe7;color:#231b16}
@@ -19,7 +19,7 @@ main{max-width:1160px;margin:24px auto;padding:0 24px 40px;display:grid;gap:20px
 .card{background:#fffdf9;border:1px solid #ddd2c2;border-radius:10px;padding:18px 20px;box-shadow:0 2px 10px rgba(30,22,17,.05)}
 .card h2{font:400 17px Georgia,serif;margin:0 0 4px}
 .meta-row{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#6b5847;margin-bottom:14px}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#efe6d8;color:#3d2b1f;font-weight:600;font-size:11px}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:#efe6d8;color:#3d2b1f;font-weight:600;font-size:11px;text-decoration:none}
 .pill.ok{background:#e2f3e8;color:#175931}
 .slot-wrap{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
 .slot-box{background:#ebe5dc;padding:14px;border-radius:8px;border:1px dashed #c4b6a2;display:inline-flex;flex-direction:column;gap:8px}
@@ -34,29 +34,32 @@ iframe{display:block;border:0;background:#1a130f}
 .specs{width:100%;border-collapse:collapse;font-size:12.5px}
 .specs th,.specs td{text-align:left;padding:7px 8px;border-bottom:1px solid #ece3d6}
 .specs th{color:#6b5847;font-weight:600;width:42%}
+.video-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}
+@media(max-width:850px){.video-grid{grid-template-columns:1fr}}
+video{width:100%;border-radius:6px;background:#140f0c;display:block}
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>SANTA219 · "Lift the Lid" HTML5 Prototype Review</h1>
-    <div class="sub">Path A: Self-contained CSS/JS keyframe reveal (under 150 KB, zero external video requests, standard clickTag)</div>
+    <h1>SANTA219 · "Double Unboxing to Grill" v2 Preview</h1>
+    <div class="sub">White cooler glow → Dry ice + black CSC boxes → Open black box with packaged steaks → Grill flame + SANTA219</div>
   </div>
   <div class="controls">
     <button class="primary" id="btnReplay">Replay Both</button>
-    <button id="btnMode">Mode: Auto (2.6s) + Hover</button>
+    <button id="btnMode">Mode: Auto (1.6s) + Hover</button>
     <button id="btnFallback">Preview Final Resting Frame</button>
   </div>
 </header>
 
 <main>
   <section class="card">
-    <h2>Live Interactive Ad Previews</h2>
+    <h2>1. Interactive HTML5 Banners (v2 · ~6.3s Story Arc, Under 150 KB)</h2>
     <div class="meta-row">
-      <a class="pill ok" href="dist/santa219-lift-the-lid-300x250.zip" download style="text-decoration:none">300x250 ZIP: 87 KB (&lt;150 KB) ↓</a>
-      <a class="pill ok" href="dist/santa219-lift-the-lid-728x90.zip" download style="text-decoration:none">728x90 ZIP: 48 KB (&lt;150 KB) ↓</a>
-      <span class="pill">Duration: ~4.0s active, settles cleanly</span>
-      <span class="pill">Hover triggers lid lift · Click logs clickTag below</span>
+      <a class="pill ok" href="dist/santa219-lift-the-lid-300x250.zip" download>300x250 ZIP: 85 KB (&lt;150 KB) ↓</a>
+      <a class="pill ok" href="dist/santa219-lift-the-lid-728x90.zip" download>728x90 ZIP: 50 KB (&lt;150 KB) ↓</a>
+      <span class="pill">Starts at 1.6s or instant on hover</span>
+      <span class="pill">4-dot progress HUD + ↻ replay on resting frame</span>
     </div>
 
     <div class="slot-wrap">
@@ -72,22 +75,40 @@ iframe{display:block;border:0;background:#1a130f}
     </div>
   </section>
 
+  <section class="card">
+    <h2>2. Matching Native Criteo Adaptive (InBannerVideo) MP4s · Zero Ad Server Needed</h2>
+    <div class="meta-row">
+      <a class="pill ok" href="dist/santa219-double-unboxing-16x9.mp4" download>16:9 Horizontal MP4: 1.1 MB (8.2s) ↓</a>
+      <a class="pill ok" href="dist/santa219-double-unboxing-1x1.mp4" download>1:1 Square MP4: 683 KB (8.2s) ↓</a>
+      <span class="pill">Muted H.264 · Under Criteo 25 MB Adaptive limit</span>
+      <span class="pill">Direct API upload ready (no HtmlTag ad server block)</span>
+    </div>
+    <div class="video-grid">
+      <div class="slot-box">
+        <div class="slot-label"><span>16:9 Horizontal · 1280x720 (8.2s)</span><span>Adaptive InBannerVideo</span></div>
+        <video src="dist/santa219-double-unboxing-16x9.mp4" autoplay muted loop playsinline controls></video>
+      </div>
+      <div class="slot-box">
+        <div class="slot-label"><span>1:1 Square · 720x720 (8.2s)</span><span>Adaptive InBannerVideo</span></div>
+        <video src="dist/santa219-double-unboxing-1x1.mp4" autoplay muted loop playsinline controls></video>
+      </div>
+    </div>
+  </section>
+
   <section class="grid-2">
     <div class="card">
       <h2>Live Interaction &amp; clickTag Log</h2>
-      <div class="meta-row">Clicking either banner in preview intercepts <code>clickTag</code> and logs the destination URL here instead of navigating away.</div>
+      <div class="meta-row">Clicking either HTML5 banner in preview intercepts <code>clickTag</code> and logs the URL here. Outside <code>?preview=1</code>, live clicks always open <code>clickTag</code>.</div>
       <div class="log" id="log"></div>
     </div>
 
     <div class="card">
-      <h2>IAB / Criteo HTML5 Checklist (For Fable Review)</h2>
+      <h2>v2 Deployment Options (Criteo Advertiser 12721)</h2>
       <table class="specs">
-        <tr><th>Delivery Format</th><td>Self-contained HTML5 ZIP (no external CDNs or video URLs)</td></tr>
-        <tr><th>Animation Cap</th><td>~4.0s reveal sequence, settles on offer lockup (max 30s)</td></tr>
-        <tr><th>Border &amp; SSL</th><td>1px contrasting border included; 100% relative HTTPS-safe paths</td></tr>
-        <tr><th>Click Macro</th><td>Standard <code>var clickTag</code> in <code>&lt;head&gt;</code>; auto-applies <code>SANTA219</code></td></tr>
-        <tr><th>UTM Tracking</th><td><code>utm_content=html5-lift-lid-300x250</code> / <code>-728x90</code></td></tr>
-        <tr><th>Audio</th><td>None (100% silent)</td></tr>
+        <tr><th>Native API (Fastest)</th><td>Upload the 8.2s MP4s via Criteo <code>Adaptive</code> (<code>InBannerVideo</code>) paired with CSC logo, <code>SANTA219</code> headline, and CTA.</td></tr>
+        <tr><th>HTML5 ZIP (UI / Ad Server)</th><td>Upload <code>300x250</code> (85 KB) and <code>728x90</code> (50 KB) ZIPs in Criteo UI (if enabled) or via a Criteo whitelisted ad server.</td></tr>
+        <tr><th>UTM Tracking</th><td><code>utm_content=html5-lift-lid-v2-300x250</code> / <code>-728x90</code></td></tr>
+        <tr><th>Landing URL</th><td>Auto applies <code>SANTA219</code> via <code>/discount/SANTA219?redirect=/pages/santa219</code></td></tr>
       </table>
     </div>
   </section>
@@ -119,14 +140,14 @@ iframe{display:block;border:0;background:#1a130f}
 
   document.getElementById('btnReplay').addEventListener('click', function(){
     broadcast({cmd:'replay', autoReveal:autoReveal});
-    addLog('PREVIEW', 'Replayed both banners (autoReveal=' + autoReveal + ')');
+    addLog('PREVIEW', 'Replayed both v2 banners (autoReveal=' + autoReveal + ')');
   });
 
   btnMode.addEventListener('click', function(){
     autoReveal = !autoReveal;
-    btnMode.textContent = autoReveal ? 'Mode: Auto (2.6s) + Hover' : 'Mode: Hover Only';
+    btnMode.textContent = autoReveal ? 'Mode: Auto (1.6s) + Hover' : 'Mode: Hover Only';
     broadcast({cmd:'setAuto', autoReveal:autoReveal});
-    addLog('MODE', autoReveal ? 'Switched to Auto (2.6s) + Hover' : 'Switched to Hover Only (move mouse over ad to lift lid)');
+    addLog('MODE', autoReveal ? 'Switched to Auto (1.6s) + Hover' : 'Switched to Hover Only (move mouse over ad to lift lid)');
   });
 
   document.getElementById('btnFallback').addEventListener('click', function(){
@@ -137,15 +158,15 @@ iframe{display:block;border:0;background:#1a130f}
   window.addEventListener('message', function(e){
     if(!e.data || e.data.source !== 'csc-html5') return;
     if(e.data.type === 'state'){
-      if(e.data.size === '300x250') st300.textContent = e.data.detail.state + ' (' + e.data.detail.trigger + ')';
-      if(e.data.size === '728x90') st728.textContent = e.data.detail.state + ' (' + e.data.detail.trigger + ')';
-      addLog(e.data.size, 'state -> ' + e.data.detail.state + ' via ' + e.data.detail.trigger);
+      if(e.data.size === '300x250') st300.textContent = e.data.detail.state;
+      if(e.data.size === '728x90') st728.textContent = e.data.detail.state;
+      addLog(e.data.size, 'state -> ' + e.data.detail.state + ' (' + e.data.detail.trigger + ')');
     } else if(e.data.type === 'clickTag'){
       addLog('CLICKTAG ' + e.data.size, 'Fired in state "' + e.data.detail.state + '" ->', e.data.detail.url);
     }
   });
 
-  addLog('READY', 'Preview loaded. Hover either banner to trigger Lift the Lid, or wait 2.6s for auto-reveal.');
+  addLog('READY', 'v2 Double Unboxing preview loaded. Hover either banner or wait 1.6s for auto-reveal.');
 })();
 </script>
 </body>
