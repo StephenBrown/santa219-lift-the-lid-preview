@@ -140,10 +140,10 @@ html,body{width:728px;height:90px;overflow:hidden;background:#1e1611;font-family
     clearTimers();
     currentState = 'beat2-dryice';
     stage.classList.add('opened','revealing');
-    midEyebrow.textContent = 'Inside the White Cooler';
-    midText.textContent = 'Dry-Ice Chilled Gift Boxes';
+    midEyebrow.textContent = 'Inside the Cooler';
+    midText.textContent = 'Signature Gift Box Revealed';
     showFrame(1);
-    notify('state', {state:'beat2 (dry ice + black boxes)', trigger:trigger});
+    notify('state', {state:'beat2 (golden light + black box)', trigger:trigger});
 
     timers.push(setTimeout(function(){
       currentState = 'beat3-packaged';
